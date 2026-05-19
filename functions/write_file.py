@@ -15,6 +15,18 @@ def write_file(working_directory, file_path, content):
         print(error)
         return error
     
-    files = os.listdir(target_dir)
-    print_helper(files, target_dir)
+    os.makedirs(os.path.dirname(target_file), exist_ok=True)
+    try:
+        with open(target_file, 'w', encoding="utf-8") as f:
+            f.write(content)
+            success_string = f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
+            print(success_string)
+            return success_string
+    except Exception as e:
+        error = f'Error: {e}'
+        print(error)
+        return error
+    
+        # files = os.listdir(target_dir)
+        # print_helper(files, target_dir)
     
